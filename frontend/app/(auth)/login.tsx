@@ -14,7 +14,7 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login, register, profileCompleted } = useAuth();
+  const { login, register } = useAuth();
 
   const handleSubmit = async () => {
     if (!email || !password) { Alert.alert('Error', 'Please fill all fields'); return; }
@@ -26,7 +26,6 @@ export default function LoginScreen() {
     try {
       if (tab === 'login') {
         const data = await login(email.trim(), password);
-        // Navigate based on profile completion status
         if (data?.profile_completed) {
           router.replace('/(tabs)');
         } else {
@@ -46,95 +45,98 @@ export default function LoginScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-        <ScrollView contentContainerStyle={{ flexGrow: 1 }} showsVerticalScrollIndicator={false}>
+        <ScrollView showsVerticalScrollIndicator={false} bounces={false}>
           {/* Header */}
-          <LinearGradient colors={['#34D399', '#059669']} style={styles.header}>
-            <Text style={styles.appIcon}>💪</Text>
+          <LinearGradient colors={['#0066EE', '#003F8A']} style={styles.header}>
+            <Text style={styles.heroEmoji}>💪</Text>
             <Text style={styles.appName}>FitMetrics</Text>
             <Text style={styles.tagline}>Your personal fitness companion</Text>
           </LinearGradient>
 
-          {/* Card */}
           <View style={styles.card}>
             {/* Tab Switcher */}
-            <View style={styles.tabRow} testID="auth-tab-row">
-              <TouchableOpacity
-                testID="login-tab-btn"
-                style={[styles.tabBtn, tab === 'login' && styles.tabBtnActive]}
-                onPress={() => setTab('login')}
-              >
-                <Text style={[styles.tabBtnText, tab === 'login' && styles.tabBtnTextActive]}>Login</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                testID="register-tab-btn"
-                style={[styles.tabBtn, tab === 'register' && styles.tabBtnActive]}
-                onPress={() => setTab('register')}
-              >
-                <Text style={[styles.tabBtnText, tab === 'register' && styles.tabBtnTextActive]}>Register</Text>
-              </TouchableOpacity>
+            <View style={styles.tabRow}>
+              {['login', 'register'].map(t => (
+                <TouchableOpacity
+                  testID={`${t}-tab-btn`}
+                  key={t}
+                  style={[styles.tabBtn, tab === t && styles.tabBtnActive]}
+                  onPress={() => setTab(t as any)}
+                >
+                  <Text style={[styles.tabText, tab === t && styles.tabTextActive]}>
+                    {t === 'login' ? 'Login' : 'Register'}
+                  </Text>
+                </TouchableOpacity>
+              ))}
             </View>
 
             {/* Form */}
-            <View style={styles.form}>
-              <Text style={styles.fieldLabel}>Email Address</Text>
-              <TextInput
-                testID="email-input"
-                style={styles.input}
-                placeholder="you@example.com"
-                placeholderTextColor="#94A3B8"
-                value={email}
-                onChangeText={setEmail}
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
-              <Text style={styles.fieldLabel}>Password</Text>
-              <TextInput
-                testID="password-input"
-                style={styles.input}
-                placeholder="••••••••"
-                placeholderTextColor="#94A3B8"
-                value={password}
-                onChangeText={setPassword}
-                secureTextEntry
-              />
-              {tab === 'register' && (
-                <>
-                  <Text style={styles.fieldLabel}>Confirm Password</Text>
-                  <TextInput
-                    testID="confirm-password-input"
-                    style={styles.input}
-                    placeholder="••••••••"
-                    placeholderTextColor="#94A3B8"
-                    value={confirmPassword}
-                    onChangeText={setConfirmPassword}
-                    secureTextEntry
-                  />
-                </>
-              )}
+            <Text style={styles.fieldLabel}>Email address</Text>
+            <TextInput
+              testID="email-input"
+              style={styles.input}
+              placeholder="you@example.com"
+              placeholderTextColor="#A0A8B0"
+              value={email}
+              onChangeText={setEmail}
+              autoCapitalize="none"
+              keyboardType="email-address"
+            />
 
-              <TouchableOpacity
-                testID="auth-submit-btn"
-                style={styles.submitBtn}
-                onPress={handleSubmit}
-                disabled={loading}
-                activeOpacity={0.8}
-              >
-                {loading ? (
-                  <ActivityIndicator color="#fff" />
-                ) : (
-                  <Text style={styles.submitBtnText}>
-                    {tab === 'login' ? 'Login' : 'Create Account'}
-                  </Text>
-                )}
-              </TouchableOpacity>
+            <Text style={styles.fieldLabel}>Password</Text>
+            <TextInput
+              testID="password-input"
+              style={styles.input}
+              placeholder="••••••••"
+              placeholderTextColor="#A0A8B0"
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry
+            />
 
-              <TouchableOpacity onPress={() => setTab(tab === 'login' ? 'register' : 'login')} style={styles.switchLink}>
-                <Text style={styles.switchLinkText}>
-                  {tab === 'login' ? "Don't have an account? " : 'Already have an account? '}
-                  <Text style={styles.switchLinkBold}>{tab === 'login' ? 'Register' : 'Login'}</Text>
+            {tab === 'register' && (
+              <>
+                <Text style={styles.fieldLabel}>Confirm Password</Text>
+                <TextInput
+                  testID="confirm-password-input"
+                  style={styles.input}
+                  placeholder="••••••••"
+                  placeholderTextColor="#A0A8B0"
+                  value={confirmPassword}
+                  onChangeText={setConfirmPassword}
+                  secureTextEntry
+                />
+              </>
+            )}
+
+            <TouchableOpacity
+              testID="submit-btn"
+              style={styles.submitBtn}
+              onPress={handleSubmit}
+              disabled={loading}
+              activeOpacity={0.85}
+            >
+              {loading ? (
+                <ActivityIndicator color="#fff" />
+              ) : (
+                <Text style={styles.submitBtnText}>
+                  {tab === 'login' ? 'Login' : 'Create Account'}
                 </Text>
-              </TouchableOpacity>
-            </View>
+              )}
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              testID="switch-tab-btn"
+              style={styles.switchRow}
+              onPress={() => setTab(tab === 'login' ? 'register' : 'login')}
+            >
+              <Text style={styles.switchText}>
+                {tab === 'login' ? "Don't have an account? " : 'Already have an account? '}
+              </Text>
+              <Text style={styles.switchLinkBold}>
+                {tab === 'login' ? 'Register' : 'Login'}
+              </Text>
+            </TouchableOpacity>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -143,23 +145,22 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#34D399' },
-  header: { paddingTop: 40, paddingBottom: 40, alignItems: 'center' },
-  appIcon: { fontSize: 52, marginBottom: 8 },
-  appName: { fontSize: 36, fontWeight: '800', color: '#fff', letterSpacing: -0.5 },
-  tagline: { fontSize: 14, color: 'rgba(255,255,255,0.85)', marginTop: 4 },
-  card: { flex: 1, backgroundColor: '#fff', borderTopLeftRadius: 32, borderTopRightRadius: 32, paddingHorizontal: 24, paddingTop: 28, paddingBottom: 40 },
-  tabRow: { flexDirection: 'row', backgroundColor: '#F1F5F9', borderRadius: 14, padding: 4, marginBottom: 28 },
-  tabBtn: { flex: 1, paddingVertical: 10, borderRadius: 10, alignItems: 'center' },
-  tabBtnActive: { backgroundColor: '#fff', shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 4, elevation: 2 },
-  tabBtnText: { fontSize: 15, fontWeight: '600', color: '#94A3B8' },
-  tabBtnTextActive: { color: '#1E293B' },
-  form: { gap: 0 },
-  fieldLabel: { fontSize: 13, fontWeight: '600', color: '#475569', marginBottom: 6, marginTop: 12 },
-  input: { backgroundColor: '#F8FAFC', borderWidth: 1.5, borderColor: '#E2E8F0', borderRadius: 14, paddingHorizontal: 16, paddingVertical: 14, fontSize: 15, color: '#1E293B' },
-  submitBtn: { backgroundColor: '#34D399', borderRadius: 16, paddingVertical: 16, alignItems: 'center', marginTop: 24, shadowColor: '#34D399', shadowOpacity: 0.35, shadowRadius: 12, elevation: 4 },
+  safe: { flex: 1, backgroundColor: '#F5F6FA' },
+  header: { paddingTop: 50, paddingBottom: 50, alignItems: 'center' },
+  heroEmoji: { fontSize: 52, marginBottom: 10 },
+  appName: { fontSize: 32, fontWeight: '800', color: '#fff', letterSpacing: -0.5 },
+  tagline: { fontSize: 15, color: 'rgba(255,255,255,0.8)', marginTop: 6, fontWeight: '300' },
+  card: { marginHorizontal: 20, marginTop: -24, backgroundColor: '#fff', borderRadius: 24, padding: 24, shadowColor: '#0066EE', shadowOpacity: 0.08, shadowRadius: 20, elevation: 8, marginBottom: 40 },
+  tabRow: { flexDirection: 'row', backgroundColor: '#F5F6FA', borderRadius: 14, padding: 4, marginBottom: 24 },
+  tabBtn: { flex: 1, paddingVertical: 10, borderRadius: 11, alignItems: 'center' },
+  tabBtnActive: { backgroundColor: '#fff', shadowColor: '#0066EE', shadowOpacity: 0.1, shadowRadius: 6, elevation: 2 },
+  tabText: { fontSize: 14, fontWeight: '600', color: '#A0A8B0' },
+  tabTextActive: { color: '#0066EE', fontWeight: '700' },
+  fieldLabel: { fontSize: 13, fontWeight: '600', color: '#555770', marginBottom: 6, marginTop: 12 },
+  input: { backgroundColor: '#F5F6FA', borderRadius: 14, paddingHorizontal: 16, paddingVertical: 14, fontSize: 15, color: '#333333', borderWidth: 1.5, borderColor: '#E8ECF4' },
+  submitBtn: { backgroundColor: '#0066EE', borderRadius: 16, paddingVertical: 16, alignItems: 'center', marginTop: 24, shadowColor: '#0066EE', shadowOpacity: 0.35, shadowRadius: 12, elevation: 5 },
   submitBtnText: { fontSize: 16, fontWeight: '700', color: '#fff' },
-  switchLink: { alignItems: 'center', marginTop: 20 },
-  switchLinkText: { fontSize: 14, color: '#94A3B8' },
-  switchLinkBold: { color: '#34D399', fontWeight: '700' },
+  switchRow: { flexDirection: 'row', justifyContent: 'center', marginTop: 18 },
+  switchText: { fontSize: 14, color: '#7A7A7A' },
+  switchLinkBold: { fontSize: 14, color: '#0066EE', fontWeight: '700' },
 });

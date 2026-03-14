@@ -21,8 +21,8 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarStyle: styles.tabBar,
-        tabBarActiveTintColor: '#34D399',
-        tabBarInactiveTintColor: '#94A3B8',
+        tabBarActiveTintColor: '#0066EE',
+        tabBarInactiveTintColor: '#A0A8B0',
         tabBarLabelStyle: styles.tabLabel,
       }}
     >
@@ -68,7 +68,7 @@ export default function TabsLayout() {
 const styles = StyleSheet.create({
   tabBar: {
     backgroundColor: '#fff',
-    borderTopColor: '#F1F5F9',
+    borderTopColor: '#E8ECF4',
     borderTopWidth: 1,
     height: 65,
     paddingBottom: 10,
@@ -87,10 +87,10 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: '#34D399',
+    backgroundColor: '#0066EE',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#34D399',
+    shadowColor: '#0066EE',
     shadowOpacity: 0.45,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },

@@ -4,6 +4,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import Svg, { Circle, G } from 'react-native-svg';
 import { api } from '../utils/api';
 import { MEDITATIONS } from '../data/meditations';
@@ -84,8 +85,8 @@ export default function MeditationSessionScreen() {
     }
   };
 
-  const sessionColor = color || '#34D399';
-  const sessionBg = bgColor || '#ECFDF5';
+  const sessionColor = color || '#8B5CF6';
+  const sessionBg = bgColor || '#F3EEFF';
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -93,19 +94,21 @@ export default function MeditationSessionScreen() {
         {/* Header */}
         <View style={styles.header}>
           <TouchableOpacity testID="back-btn" style={styles.backBtn} onPress={() => { setIsRunning(false); router.back(); }}>
-            <Text style={styles.backText}>‹ Back</Text>
+            <Ionicons name="arrow-back" size={22} color="#333333" />
           </TouchableOpacity>
+          <Text style={styles.headerTitle}>Meditation</Text>
+          <View style={{ width: 36 }} />
         </View>
 
         {/* Title */}
         <Text style={styles.title}>{title}</Text>
-        <Text style={styles.totalDuration}>{Math.floor(totalSeconds / 60)} min session</Text>
+        <Text style={styles.totalDuration}>{Math.floor(totalSeconds / 60)} min guided session</Text>
 
         {/* Timer Ring */}
         <View style={[styles.timerSection, { backgroundColor: sessionBg }]} testID="timer-section">
           <Svg width={SIZE} height={SIZE}>
             <G rotation="-90" origin={`${CENTER}, ${CENTER}`}>
-              <Circle cx={CENTER} cy={CENTER} r={RADIUS} stroke="#E2E8F0" strokeWidth={STROKE_WIDTH} fill="none" />
+              <Circle cx={CENTER} cy={CENTER} r={RADIUS} stroke="#E8ECF4" strokeWidth={STROKE_WIDTH} fill="none" />
               <Circle
                 cx={CENTER} cy={CENTER} r={RADIUS}
                 stroke={sessionColor} strokeWidth={STROKE_WIDTH} fill="none"
@@ -120,7 +123,7 @@ export default function MeditationSessionScreen() {
             <Text style={[styles.timerText, { color: sessionColor }]} testID="timer-display">
               {formatTime(timeLeft)}
             </Text>
-            <Text style={styles.timerLabel}>{isComplete ? 'Complete!' : isRunning ? 'Breathe...' : 'Ready'}</Text>
+            <Text style={styles.timerLabel}>{isComplete ? '✨ Complete!' : isRunning ? 'Breathe...' : 'Ready to start'}</Text>
           </View>
         </View>
 
@@ -142,9 +145,11 @@ export default function MeditationSessionScreen() {
                 onPress={() => setIsRunning(!isRunning)}
                 activeOpacity={0.85}
               >
-                <Text style={styles.mainBtnText}>{isRunning ? '⏸ Pause' : '▶ Start'}</Text>
+                <Ionicons name={isRunning ? 'pause' : 'play'} size={20} color="#fff" />
+                <Text style={styles.mainBtnText}>{isRunning ? 'Pause' : 'Start'}</Text>
               </TouchableOpacity>
               <TouchableOpacity testID="reset-btn" style={styles.resetBtn} onPress={() => { setIsRunning(false); setTimeLeft(totalSeconds); setCurrentStep(0); }}>
+                <Ionicons name="refresh" size={18} color="#7A7A7A" />
                 <Text style={styles.resetBtnText}>Reset</Text>
               </TouchableOpacity>
             </>
@@ -156,7 +161,12 @@ export default function MeditationSessionScreen() {
               disabled={loading}
               activeOpacity={0.85}
             >
-              {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.mainBtnText}>✓ Log Session</Text>}
+              {loading ? <ActivityIndicator color="#fff" /> : (
+                <>
+                  <Ionicons name="checkmark-circle" size={20} color="#fff" />
+                  <Text style={styles.mainBtnText}>Log Session</Text>
+                </>
+              )}
             </TouchableOpacity>
           )}
         </View>
@@ -167,10 +177,10 @@ export default function MeditationSessionScreen() {
             <Text style={styles.stepsTitle}>Session Guide</Text>
             {session.instructions.map((inst, i) => (
               <View key={i} style={[styles.stepItem, i === currentStep && isRunning && { backgroundColor: sessionBg }]}>
-                <View style={[styles.stepDot, { backgroundColor: i <= currentStep && isRunning ? sessionColor : '#E2E8F0' }]}>
+                <View style={[styles.stepDot, { backgroundColor: i <= currentStep && isRunning ? sessionColor : '#E8ECF4' }]}>
                   <Text style={styles.stepDotText}>{i + 1}</Text>
                 </View>
-                <Text style={[styles.stepText, i === currentStep && isRunning && { color: '#1E293B', fontWeight: '600' }]}>{inst}</Text>
+                <Text style={[styles.stepText, i === currentStep && isRunning && { color: '#333333', fontWeight: '600' }]}>{inst}</Text>
               </View>
             ))}
           </View>
@@ -181,30 +191,30 @@ export default function MeditationSessionScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#FAFAF9' },
+  safe: { flex: 1, backgroundColor: '#F5F6FA' },
   content: { paddingHorizontal: 20, paddingBottom: 40 },
-  header: { paddingTop: 8, paddingBottom: 4 },
-  backBtn: {},
-  backText: { fontSize: 16, color: '#34D399', fontWeight: '600' },
-  title: { fontSize: 26, fontWeight: '800', color: '#1E293B', marginTop: 4 },
-  totalDuration: { fontSize: 13, color: '#94A3B8', marginTop: 2, marginBottom: 20 },
+  header: { paddingTop: 8, paddingBottom: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  backBtn: { width: 36, height: 36, borderRadius: 10, backgroundColor: '#fff', justifyContent: 'center', alignItems: 'center', shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 4, elevation: 1 },
+  headerTitle: { fontSize: 18, fontWeight: '700', color: '#333333' },
+  title: { fontSize: 26, fontWeight: '800', color: '#333333', marginTop: 12 },
+  totalDuration: { fontSize: 13, color: '#A0A8B0', marginTop: 2, marginBottom: 20 },
   timerSection: { borderRadius: 28, alignItems: 'center', paddingVertical: 20, marginBottom: 16, position: 'relative' },
   timerCenter: { position: 'absolute', alignItems: 'center', top: '50%', marginTop: -50 },
   timerEmoji: { fontSize: 28, marginBottom: 4 },
   timerText: { fontSize: 44, fontWeight: '800', letterSpacing: -2 },
-  timerLabel: { fontSize: 14, color: '#64748B', fontWeight: '500', marginTop: 2 },
+  timerLabel: { fontSize: 13, color: '#7A7A7A', fontWeight: '500', marginTop: 4 },
   instructionCard: { backgroundColor: '#fff', borderRadius: 16, padding: 16, borderLeftWidth: 4, marginBottom: 20 },
-  stepNumber: { fontSize: 11, fontWeight: '700', color: '#94A3B8', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 1 },
-  instructionText: { fontSize: 15, color: '#1E293B', lineHeight: 22 },
+  stepNumber: { fontSize: 11, fontWeight: '700', color: '#A0A8B0', marginBottom: 6, textTransform: 'uppercase', letterSpacing: 1 },
+  instructionText: { fontSize: 15, color: '#333333', lineHeight: 22 },
   controls: { flexDirection: 'row', gap: 12, marginBottom: 24 },
-  mainBtn: { flex: 1, paddingVertical: 16, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  mainBtn: { flex: 1, paddingVertical: 16, borderRadius: 16, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
   mainBtnText: { fontSize: 16, fontWeight: '700', color: '#fff' },
-  resetBtn: { paddingVertical: 16, paddingHorizontal: 20, borderRadius: 16, borderWidth: 1.5, borderColor: '#E2E8F0', alignItems: 'center', justifyContent: 'center' },
-  resetBtnText: { fontSize: 14, fontWeight: '600', color: '#64748B' },
+  resetBtn: { paddingVertical: 16, paddingHorizontal: 20, borderRadius: 16, borderWidth: 1.5, borderColor: '#E8ECF4', alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 6, backgroundColor: '#fff' },
+  resetBtnText: { fontSize: 14, fontWeight: '600', color: '#7A7A7A' },
   stepsSection: {},
-  stepsTitle: { fontSize: 15, fontWeight: '700', color: '#1E293B', marginBottom: 12 },
+  stepsTitle: { fontSize: 15, fontWeight: '700', color: '#333333', marginBottom: 12 },
   stepItem: { flexDirection: 'row', gap: 12, padding: 12, borderRadius: 12, marginBottom: 6, alignItems: 'flex-start' },
   stepDot: { width: 24, height: 24, borderRadius: 12, justifyContent: 'center', alignItems: 'center', marginTop: 1 },
   stepDotText: { fontSize: 11, fontWeight: '700', color: '#fff' },
-  stepText: { flex: 1, fontSize: 13, color: '#64748B', lineHeight: 20 },
+  stepText: { flex: 1, fontSize: 13, color: '#7A7A7A', lineHeight: 20 },
 });

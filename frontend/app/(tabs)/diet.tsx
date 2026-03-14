@@ -51,13 +51,15 @@ export default function DietScreen() {
     ]);
   };
 
+  const calPct = profile ? Math.min(Math.round(((diary?.totals?.calories || 0) / profile.goal_calories) * 100), 100) : 0;
+
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       {/* Header */}
       <View style={styles.header}>
         <Text style={styles.title}>Diet</Text>
         <TouchableOpacity testID="add-meal-btn" style={styles.addBtn} onPress={() => router.push('/food-search')}>
-          <Ionicons name="add" size={22} color="#fff" />
+          <Ionicons name="add" size={20} color="#fff" />
           <Text style={styles.addBtnText}>Log Food</Text>
         </TouchableOpacity>
       </View>
@@ -72,21 +74,26 @@ export default function DietScreen() {
       </View>
 
       {loading ? (
-        <View style={styles.center}><ActivityIndicator size="large" color="#34D399" /></View>
+        <View style={styles.center}><ActivityIndicator size="large" color="#0066EE" /></View>
       ) : (
         <ScrollView
           showsVerticalScrollIndicator={false}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); loadData(); }} tintColor="#34D399" />}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); loadData(); }} tintColor="#0066EE" />}
         >
           {tab === 'log' && (
             <View style={styles.content}>
               {/* Macro Summary */}
               {profile && diary && (
                 <View style={styles.macroCard} testID="macro-summary">
-                  <Text style={styles.sectionTitle}>Macros Today</Text>
-                  <MacroBar label="Protein" consumed={diary.totals?.protein || 0} goal={profile.daily_protein} color="#34D399" />
-                  <MacroBar label="Carbs" consumed={diary.totals?.carbs || 0} goal={profile.daily_carbs} color="#60A5FA" />
-                  <MacroBar label="Fat" consumed={diary.totals?.fat || 0} goal={profile.daily_fat} color="#FB7185" />
+                  <View style={styles.calHeader}>
+                    <Text style={styles.sectionTitle}>Macros Today</Text>
+                    <View style={styles.calBadge}>
+                      <Text style={styles.calBadgeText}>{calPct}% of goal</Text>
+                    </View>
+                  </View>
+                  <MacroBar label="Protein" consumed={diary.totals?.protein || 0} goal={profile.daily_protein} color="#0066EE" />
+                  <MacroBar label="Carbs" consumed={diary.totals?.carbs || 0} goal={profile.daily_carbs} color="#FF9F43" />
+                  <MacroBar label="Fat" consumed={diary.totals?.fat || 0} goal={profile.daily_fat} color="#2ECC71" />
                   <View style={styles.calRow}>
                     <Text style={styles.calLabel}>Calories consumed</Text>
                     <Text style={styles.calValue}>{Math.round(diary.totals?.calories || 0)} / {Math.round(profile.goal_calories)} kcal</Text>
@@ -97,19 +104,32 @@ export default function DietScreen() {
               {/* Meal List */}
               {diary?.meals?.length > 0 ? (
                 <View style={styles.mealSection}>
-                  <Text style={styles.sectionTitle}>Logged Meals</Text>
+                  <Text style={styles.sectionTitle}>Logged Meals ({diary.meals.length})</Text>
                   {diary.meals.map((meal: any) => (
                     <View key={meal.id} style={styles.mealCard} testID={`meal-item-${meal.id}`}>
+                      <View style={styles.mealEmoji}>
+                        <Text style={{ fontSize: 22 }}>🍽️</Text>
+                      </View>
                       <View style={styles.mealLeft}>
                         <Text style={styles.mealName}>{meal.food_name}</Text>
                         <Text style={styles.mealMeta}>{meal.quantity}g · {meal.cooking_method?.replace('_', ' ')}</Text>
-                        <Text style={styles.mealMacros}>P: {meal.protein}g · C: {meal.carbs}g · F: {meal.fat}g</Text>
+                        <View style={styles.macroPills}>
+                          <View style={[styles.macroPill, { backgroundColor: '#EBF5FF' }]}>
+                            <Text style={[styles.macroPillText, { color: '#0066EE' }]}>P: {meal.protein}g</Text>
+                          </View>
+                          <View style={[styles.macroPill, { backgroundColor: '#FFF4E8' }]}>
+                            <Text style={[styles.macroPillText, { color: '#FF9F43' }]}>C: {meal.carbs}g</Text>
+                          </View>
+                          <View style={[styles.macroPill, { backgroundColor: '#E8F8F0' }]}>
+                            <Text style={[styles.macroPillText, { color: '#2ECC71' }]}>F: {meal.fat}g</Text>
+                          </View>
+                        </View>
                       </View>
                       <View style={styles.mealRight}>
                         <Text style={styles.mealCal}>{Math.round(meal.calories)}</Text>
                         <Text style={styles.mealCalUnit}>kcal</Text>
                         <TouchableOpacity testID={`delete-meal-${meal.id}`} onPress={() => deleteMeal(meal.id)} style={styles.deleteBtn}>
-                          <Ionicons name="trash-outline" size={16} color="#FB7185" />
+                          <Ionicons name="trash-outline" size={16} color="#FF4757" />
                         </TouchableOpacity>
                       </View>
                     </View>
@@ -121,7 +141,8 @@ export default function DietScreen() {
                   <Text style={styles.emptyTitle}>No meals logged yet</Text>
                   <Text style={styles.emptySub}>Tap "Log Food" to add your first meal</Text>
                   <TouchableOpacity testID="empty-add-meal-btn" style={styles.emptyBtn} onPress={() => router.push('/food-search')}>
-                    <Text style={styles.emptyBtnText}>+ Log Food</Text>
+                    <Ionicons name="add-circle" size={18} color="#fff" />
+                    <Text style={styles.emptyBtnText}>Log Food</Text>
                   </TouchableOpacity>
                 </View>
               )}
@@ -133,18 +154,20 @@ export default function DietScreen() {
               <Text style={styles.sectionTitle}>Healthy Recipes</Text>
               {RECIPES.map(r => (
                 <View key={r.id} style={styles.recipeCard} testID={`recipe-${r.id}`}>
-                  <Text style={styles.recipeEmoji}>{r.emoji}</Text>
+                  <View style={styles.recipeEmojiBox}>
+                    <Text style={{ fontSize: 32 }}>{r.emoji}</Text>
+                  </View>
                   <View style={styles.recipeInfo}>
                     <Text style={styles.recipeName}>{r.name}</Text>
                     <Text style={styles.recipeDesc}>{r.desc}</Text>
                     <View style={styles.recipeStats}>
-                      <Text style={styles.recipeStat}>{r.cal} kcal</Text>
+                      <View style={styles.recipeStatBadge}>
+                        <Text style={styles.recipeStatText}>{r.cal} kcal</Text>
+                      </View>
                       <Text style={styles.recipeDot}>·</Text>
-                      <Text style={styles.recipeStat}>P: {r.protein}g</Text>
+                      <Text style={styles.recipeStat}>🔵 {r.protein}g P</Text>
                       <Text style={styles.recipeDot}>·</Text>
-                      <Text style={styles.recipeStat}>C: {r.carbs}g</Text>
-                      <Text style={styles.recipeDot}>·</Text>
-                      <Text style={styles.recipeStat}>{r.time}</Text>
+                      <Text style={styles.recipeStat}>⏱ {r.time}</Text>
                     </View>
                   </View>
                 </View>
@@ -158,45 +181,53 @@ export default function DietScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#FAFAF9' },
+  safe: { flex: 1, backgroundColor: '#F5F6FA' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 8, paddingBottom: 12 },
-  title: { fontSize: 26, fontWeight: '800', color: '#1E293B' },
-  addBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#34D399', paddingHorizontal: 14, paddingVertical: 9, borderRadius: 12 },
+  title: { fontSize: 26, fontWeight: '800', color: '#333333' },
+  addBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#0066EE', paddingHorizontal: 14, paddingVertical: 9, borderRadius: 12, shadowColor: '#0066EE', shadowOpacity: 0.3, shadowRadius: 8, elevation: 3 },
   addBtnText: { color: '#fff', fontWeight: '700', fontSize: 13 },
-  tabRow: { flexDirection: 'row', marginHorizontal: 20, backgroundColor: '#F1F5F9', borderRadius: 12, padding: 3, marginBottom: 4 },
+  tabRow: { flexDirection: 'row', marginHorizontal: 20, backgroundColor: '#E8ECF4', borderRadius: 12, padding: 3, marginBottom: 4 },
   tabBtn: { flex: 1, paddingVertical: 9, borderRadius: 9, alignItems: 'center' },
-  tabBtnActive: { backgroundColor: '#fff' },
-  tabBtnText: { fontSize: 13, fontWeight: '600', color: '#94A3B8' },
-  tabBtnTextActive: { color: '#1E293B' },
+  tabBtnActive: { backgroundColor: '#fff', shadowColor: '#0066EE', shadowOpacity: 0.06, shadowRadius: 4, elevation: 1 },
+  tabBtnText: { fontSize: 13, fontWeight: '600', color: '#A0A8B0' },
+  tabBtnTextActive: { color: '#0066EE', fontWeight: '700' },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingTop: 80 },
   content: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 100 },
   macroCard: { backgroundColor: '#fff', borderRadius: 20, padding: 16, marginBottom: 16, shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 6, elevation: 1 },
-  sectionTitle: { fontSize: 16, fontWeight: '700', color: '#1E293B', marginBottom: 12 },
-  calRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8, paddingTop: 10, borderTopWidth: 1, borderTopColor: '#F1F5F9' },
-  calLabel: { fontSize: 13, color: '#64748B', fontWeight: '500' },
-  calValue: { fontSize: 13, fontWeight: '700', color: '#34D399' },
+  calHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
+  sectionTitle: { fontSize: 16, fontWeight: '700', color: '#333333' },
+  calBadge: { backgroundColor: '#EBF5FF', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
+  calBadgeText: { fontSize: 11, fontWeight: '700', color: '#0066EE' },
+  calRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8, paddingTop: 10, borderTopWidth: 1, borderTopColor: '#F5F6FA' },
+  calLabel: { fontSize: 13, color: '#7A7A7A', fontWeight: '500' },
+  calValue: { fontSize: 13, fontWeight: '700', color: '#0066EE' },
   mealSection: { gap: 10 },
-  mealCard: { backgroundColor: '#fff', borderRadius: 16, padding: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', shadowColor: '#000', shadowOpacity: 0.03, shadowRadius: 4, elevation: 1 },
+  mealCard: { backgroundColor: '#fff', borderRadius: 16, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10, shadowColor: '#000', shadowOpacity: 0.03, shadowRadius: 4, elevation: 1 },
+  mealEmoji: { width: 42, height: 42, borderRadius: 12, backgroundColor: '#F5F6FA', justifyContent: 'center', alignItems: 'center' },
   mealLeft: { flex: 1 },
-  mealName: { fontSize: 14, fontWeight: '700', color: '#1E293B' },
-  mealMeta: { fontSize: 12, color: '#94A3B8', marginTop: 2 },
-  mealMacros: { fontSize: 11, color: '#64748B', marginTop: 3 },
+  mealName: { fontSize: 14, fontWeight: '700', color: '#333333' },
+  mealMeta: { fontSize: 11, color: '#A0A8B0', marginTop: 2 },
+  macroPills: { flexDirection: 'row', gap: 4, marginTop: 5 },
+  macroPill: { paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6 },
+  macroPillText: { fontSize: 10, fontWeight: '700' },
   mealRight: { alignItems: 'flex-end', gap: 2 },
-  mealCal: { fontSize: 18, fontWeight: '800', color: '#1E293B' },
-  mealCalUnit: { fontSize: 10, color: '#94A3B8' },
+  mealCal: { fontSize: 18, fontWeight: '800', color: '#333333' },
+  mealCalUnit: { fontSize: 10, color: '#A0A8B0' },
   deleteBtn: { marginTop: 4, padding: 4 },
   emptyBox: { alignItems: 'center', paddingTop: 60, paddingBottom: 40 },
   emptyEmoji: { fontSize: 56, marginBottom: 12 },
-  emptyTitle: { fontSize: 18, fontWeight: '700', color: '#1E293B', marginBottom: 6 },
-  emptySub: { fontSize: 14, color: '#94A3B8', textAlign: 'center' },
-  emptyBtn: { marginTop: 24, backgroundColor: '#34D399', paddingHorizontal: 24, paddingVertical: 14, borderRadius: 14 },
+  emptyTitle: { fontSize: 18, fontWeight: '700', color: '#333333', marginBottom: 6 },
+  emptySub: { fontSize: 14, color: '#A0A8B0', textAlign: 'center' },
+  emptyBtn: { marginTop: 24, backgroundColor: '#0066EE', paddingHorizontal: 24, paddingVertical: 14, borderRadius: 14, flexDirection: 'row', alignItems: 'center', gap: 8, shadowColor: '#0066EE', shadowOpacity: 0.3, shadowRadius: 8, elevation: 3 },
   emptyBtnText: { color: '#fff', fontWeight: '700', fontSize: 15 },
   recipeCard: { backgroundColor: '#fff', borderRadius: 16, padding: 14, flexDirection: 'row', gap: 12, marginBottom: 10, shadowColor: '#000', shadowOpacity: 0.03, shadowRadius: 4, elevation: 1 },
-  recipeEmoji: { fontSize: 36, marginTop: 4 },
+  recipeEmojiBox: { width: 56, height: 56, borderRadius: 14, backgroundColor: '#F5F6FA', justifyContent: 'center', alignItems: 'center' },
   recipeInfo: { flex: 1 },
-  recipeName: { fontSize: 14, fontWeight: '700', color: '#1E293B' },
-  recipeDesc: { fontSize: 12, color: '#64748B', marginTop: 2 },
+  recipeName: { fontSize: 14, fontWeight: '700', color: '#333333' },
+  recipeDesc: { fontSize: 12, color: '#7A7A7A', marginTop: 2 },
   recipeStats: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 6, flexWrap: 'wrap' },
-  recipeStat: { fontSize: 11, color: '#94A3B8', fontWeight: '600' },
-  recipeDot: { fontSize: 11, color: '#CBD5E1' },
+  recipeStatBadge: { backgroundColor: '#EBF5FF', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6 },
+  recipeStatText: { fontSize: 11, color: '#0066EE', fontWeight: '700' },
+  recipeStat: { fontSize: 11, color: '#A0A8B0', fontWeight: '500' },
+  recipeDot: { fontSize: 11, color: '#E8ECF4' },
 });

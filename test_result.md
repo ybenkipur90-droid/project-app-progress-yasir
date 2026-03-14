@@ -247,6 +247,9 @@ frontend:
       - working: true
         agent: "main"
         comment: "Fixed by creating babel.config.js with babel-preset-expo, adding SafeAreaProvider to _layout.tsx, and using Redirect component in index.tsx. App now boots correctly and shows the login screen."
+      - working: true
+        agent: "main"
+        comment: "UI overhaul applied. Screenshot confirms login screen is loading with blue theme. App is running on localhost:3000."
 
   - task: "Login/Register Screen"
     implemented: true
@@ -254,11 +257,14 @@ frontend:
     file: "frontend/app/(auth)/login.tsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
         comment: "Login screen with tabs (Login/Register) working. Added router.replace navigation after successful login/register. Both flows navigate correctly."
+      - working: true
+        agent: "main"
+        comment: "UI overhaul applied with blue theme. Screenshot shows Login tab, email/password fields, Login button, Register link."
 
   - task: "User Registration Flow"
     implemented: true
@@ -266,7 +272,7 @@ frontend:
     file: "frontend/app/(auth)/login.tsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
@@ -278,7 +284,7 @@ frontend:
     file: "frontend/app/profile-setup.tsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
@@ -290,11 +296,23 @@ frontend:
     file: "frontend/app/(tabs)/index.tsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
-        comment: "Dashboard working. Shows circular calorie ring (2322 kcal), Good Morning greeting, macro progress bars, 4 feature cards (Diet/Workout/Meditation/Progress), bottom tab navigation."
+        comment: "Dashboard working. Shows circular calorie ring, Good Morning greeting, macro progress bars, 4 feature cards (Diet/Workout/Meditation/Progress), bottom tab navigation."
+
+  - task: "Food Search & Food Detail Screen"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/food-search.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Food search with category filters and debounced search implemented. Food detail screen with cooking method, portion size, nutrition preview, and Add to Diary button all implemented. Full end-to-end food logging flow is in place."
 
   - task: "Diet Screen & Food Logging"
     implemented: true
@@ -302,13 +320,13 @@ frontend:
     file: "frontend/app/(tabs)/diet.tsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
-        comment: "Diet screen working. Shows Today's Log and Recipes tabs, macro summary, empty state with Log Food button. Navigation to food search implemented."
+        comment: "Diet screen working. Shows Today's Log and Recipes tabs, macro summary, empty state with Log Food button. Navigation to food search implemented. Delete meal functionality implemented."
 
-  - task: "Workout Screen"
+  - task: "Workout Screen & Exercise Detail"
     implemented: true
     working: "NA"
     file: "frontend/app/(tabs)/workout.tsx"
@@ -318,7 +336,7 @@ frontend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Not tested yet but implemented. Exercise library with stretching/bodyweight/dumbbell categories."
+        comment: "Workout screen with Stretching/Bodyweight/Dumbbell category tabs implemented. Exercise detail screen with instructions, recommended sets/reps, workout logging form (sets/reps input), and Log Workout button that posts to backend. Full end-to-end workout logging flow."
 
   - task: "Meditation Screen & Timer"
     implemented: true
@@ -330,7 +348,7 @@ frontend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Fixed import bug. Not tested yet."
+        comment: "Meditation list screen with MEDITATIONS data. Session screen with SVG timer ring, step-by-step instructions, Start/Pause/Reset controls, and Log Session button that posts to backend. Accessed from dashboard feature card via router.push('/meditation')."
 
   - task: "Progress Charts Screen"
     implemented: true
@@ -342,7 +360,7 @@ frontend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Not tested yet. Uses react-native-chart-kit."
+        comment: "Progress screen with LineChart (calorie trend), BarChart (workout completions), PieChart (macro distribution). Uses react-native-chart-kit. Fetches from /api/progress?days=7 and /api/profile. Accessed from dashboard or profile menu."
 
   - task: "Profile Screen"
     implemented: true
@@ -354,7 +372,7 @@ frontend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Not tested yet."
+        comment: "Profile screen with avatar, BMI card, daily targets, menu items for Progress and Meditation, and Logout button."
 
   - task: "Bottom Tab Navigation"
     implemented: true
@@ -362,27 +380,31 @@ frontend:
     file: "frontend/app/(tabs)/_layout.tsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
       - working: true
         agent: "main"
-        comment: "Bottom tabs working: Home, Diet, + FAB button, Workout, Profile. All visible and clickable."
+        comment: "Bottom tabs working: Home, Diet, + FAB button (navigates to food-search), Workout, Profile. All visible and clickable."
 
 metadata:
   created_by: "main_agent"
-  version: "1.0"
-  test_sequence: 1
-  run_ui: false
+  version: "1.1"
+  test_sequence: 2
+  run_ui: true
 
 test_plan:
   current_focus:
-    - "User Registration API"
-    - "User Login API"
-    - "Profile CRUD API"
-    - "Food Database API"
-    - "Meal Diary API"
-    - "Workout Log API"
-    - "Progress API"
+    - "Login/Register Screen"
+    - "User Registration Flow"
+    - "Profile Setup Screen"
+    - "Dashboard Screen"
+    - "Food Search & Food Detail Screen"
+    - "Diet Screen & Food Logging"
+    - "Workout Screen & Exercise Detail"
+    - "Meditation Screen & Timer"
+    - "Progress Charts Screen"
+    - "Profile Screen"
+    - "Bottom Tab Navigation"
   stuck_tasks: []
   test_all: true
   test_priority: "high_first"
@@ -390,9 +412,23 @@ test_plan:
 agent_communication:
   - agent: "main"
     message: |
-      Fixed critical issue: created babel.config.js with babel-preset-expo which was missing, causing the 
-      app to fail to boot (black screen, unmatched routes). Also installed babel-preset-expo and fixed 
-      wrong import path in meditation.tsx (../../data/meditations -> ../data/meditations). App now boots 
-      correctly and shows the login screen. Please test all backend endpoints first. Backend is running on 
-      port 8001 with MongoDB. Test: register, login, profile CRUD, food search, meal diary, workout log, 
-      meditation log, and progress API.
+      UI overhaul completed with blue color theme (#0066EE primary). All 14 files updated.
+      Expo is running on localhost:3000. Login screen verified via screenshot - looks correct.
+      Backend is confirmed working (API calls visible in logs: GET /profile, GET /diary, POST /diary/meals all 200 OK).
+      Please test ALL frontend screens:
+      1. Register a new user with unique email (e.g. test_TIMESTAMP@test.com)
+      2. Complete profile setup (3 steps)
+      3. Verify Dashboard shows calorie ring and feature cards
+      4. Test Diet tab - check macros, log a food item via food search flow
+      5. Test Workout tab - browse exercises, check exercise detail, log a workout
+      6. Test Meditation - navigate from dashboard feature card to /meditation, pick a session
+      7. Test Progress - navigate from dashboard or profile menu to /progress
+      8. Test Profile tab - check BMI, daily targets, menu items
+      9. Test bottom navigation tabs: Home, Diet, Workout, Profile
+      10. Test FAB (+) button opens food search
+      
+      NOTE: meditation.tsx and progress.tsx are at /app/frontend/app/ (root level stack screens, not tabs).
+      Access them via router.push('/meditation') and router.push('/progress') from dashboard feature cards.
+      This is CORRECT behavior - they have back buttons and are meant as full-screen stack screens.
+      
+      Credentials to use: Register a new account during testing (self-contained registration flow).

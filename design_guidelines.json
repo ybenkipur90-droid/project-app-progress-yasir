@@ -1,0 +1,170 @@
+{
+  "project_name": "FitMetrics",
+  "app_type": "mobile_app",
+  "framework": "React Native Expo",
+  "styling_engine": "NativeWind (Tailwind CSS for React Native)",
+  "design_philosophy": {
+    "theme_name": "Soft Pastel Vitality",
+    "core_concept": "Non-intimidating, welcoming fitness. Avoid aggressive 'gym bro' aesthetics. Use soft, calming colors with high readability.",
+    "visual_style": "Neomorphic-lite. Soft shadows, rounded corners (rounded-3xl), abundant whitespace, pill-shaped interactive elements.",
+    "mood": "Optimistic, Clean, Breathable"
+  },
+  "typography": {
+    "font_families": {
+      "heading": "Outfit",
+      "body": "Inter"
+    },
+    "scale": {
+      "h1": "text-4xl font-bold tracking-tight text-slate-800",
+      "h2": "text-3xl font-semibold text-slate-800",
+      "h3": "text-2xl font-semibold text-slate-800",
+      "h4": "text-xl font-medium text-slate-700",
+      "body_lg": "text-lg text-slate-600 leading-relaxed",
+      "body": "text-base text-slate-600 leading-relaxed",
+      "caption": "text-sm text-slate-400"
+    },
+    "instructions": "Use expo-font to load 'Outfit' and 'Inter'. Apply 'heading' font to all titles and 'body' font to all paragraphs and UI text."
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#34D399",
+        "light": "#A7F3D0",
+        "dark": "#059669",
+        "foreground": "#FFFFFF"
+      },
+      "secondary": {
+        "DEFAULT": "#60A5FA",
+        "light": "#BFDBFE",
+        "dark": "#2563EB",
+        "foreground": "#FFFFFF"
+      },
+      "accent": {
+        "rose": "#FB7185",
+        "rose_light": "#FECDD3",
+        "yellow": "#FBBF24",
+        "yellow_light": "#FDE68A"
+      },
+      "background": {
+        "main": "#FAFAF9",
+        "card": "#FFFFFF",
+        "overlay": "rgba(255, 255, 255, 0.85)"
+      },
+      "text": {
+        "primary": "#1E293B",
+        "secondary": "#64748B",
+        "muted": "#94A3B8",
+        "inverted": "#FFFFFF"
+      },
+      "border": {
+        "subtle": "#E2E8F0",
+        "focus": "#34D399"
+      }
+    },
+    "usage_rules": [
+      "Background: Always use 'bg-stone-50' (FAFAF9) for the main screen background to avoid harsh stark white.",
+      "Cards: Use 'bg-white' with 'shadow-sm' or 'shadow-md'.",
+      "Primary Action: Use 'bg-emerald-400' (Mint) for main buttons.",
+      "Calorie Ring: Gradient from Emerald-400 to Teal-400.",
+      "Text: Never use pure black (#000000). Use Slate-800 (#1E293B) for darkest text."
+    ]
+  },
+  "layout": {
+    "spacing_scale": {
+      "screen_padding": "px-6",
+      "section_gap": "gap-6",
+      "item_gap": "gap-4"
+    },
+    "border_radius": {
+      "card": "rounded-3xl",
+      "button": "rounded-full",
+      "input": "rounded-2xl"
+    },
+    "containers": {
+      "screen": "flex-1 bg-stone-50 pt-safe",
+      "card": "bg-white p-5 rounded-3xl shadow-sm border border-slate-100",
+      "bottom_sheet": "bg-white rounded-t-[40px] shadow-xl"
+    }
+  },
+  "components": {
+    "Button": {
+      "variants": {
+        "primary": "bg-emerald-400 py-4 px-8 rounded-full shadow-lg shadow-emerald-200 active:scale-95 transition-transform",
+        "secondary": "bg-blue-100 py-4 px-8 rounded-full active:scale-95 transition-transform",
+        "ghost": "bg-transparent py-2 px-4"
+      },
+      "text_style": "text-white font-bold text-lg text-center"
+    },
+    "Input": {
+      "base": "bg-slate-100 py-4 px-6 rounded-2xl text-slate-800 placeholder:text-slate-400 focus:border-emerald-400 focus:border-2",
+      "label": "text-sm font-medium text-slate-500 mb-2 ml-1"
+    },
+    "Card": {
+      "base": "bg-white rounded-3xl p-5 shadow-sm border border-slate-50 mb-4"
+    },
+    "TabIcon": {
+      "active": "text-emerald-500 scale-110",
+      "inactive": "text-slate-400"
+    }
+  },
+  "assets": {
+    "icons": {
+      "library": "lucide-react-native",
+      "style": "stroke-width=2.5 size=24"
+    },
+    "images": {
+      "diet_header": {
+        "url": "https://images.unsplash.com/photo-1761315600943-d8a5bb0c499f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwzfHxoZWFsdGh5JTIwc2FsYWQlMjBib3dsJTIwdG9wJTIwdmlld3xlbnwwfHx8fDE3NzM0NzUwMTJ8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Healthy Salad Bowl",
+        "category": "diet"
+      },
+      "diet_card_1": {
+        "url": "https://images.unsplash.com/photo-1739171001186-18c82aab4a1f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwyfHxoZWFsdGh5JTIwc2FsYWQlMjBib3dsJTIwdG9wJTIwdmlld3xlbnwwfHx8fDE3NzM0NzUwMTJ8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Fruit Bowl",
+        "category": "diet"
+      },
+      "workout_stretching": {
+        "url": "https://images.unsplash.com/photo-1763379456950-1cc7b6274c4e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwyfHxwZXJzb24lMjBzdHJldGNoaW5nJTIweW9nYSUyMGV4ZXJjaXNlfGVufDB8fHx8MTc3MzQ3NTAwMnww&ixlib=rb-4.1.0&q=85",
+        "alt": "Yoga Stretch",
+        "category": "workout"
+      },
+      "workout_dumbbells": {
+        "url": "https://images.unsplash.com/photo-1770493895453-4f758c40d11d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MjJ8MHwxfHNlYXJjaHwxfHxkdW1iYmVsbHMlMjBneW0lMjB3b3Jrb3V0fGVufDB8fHx8MTc3MzQ3NTAxM3ww&ixlib=rb-4.1.0&q=85",
+        "alt": "Dumbbells",
+        "category": "workout"
+      },
+      "meditation_calm": {
+        "url": "https://images.unsplash.com/photo-1557929878-b358f3bdbdd7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwyfHxjYWxtJTIwbWVkaXRhdGlvbiUyMG5hdHVyZXxlbnwwfHx8fDE3NzM0NzUwMDJ8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Calm Lake",
+        "category": "meditation"
+      },
+      "meditation_nature": {
+        "url": "https://images.unsplash.com/photo-1761567494863-b3893ba0d1dc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwzfHxjYWxtJTIwbWVkaXRhdGlvbiUyMG5hdHVyZXxlbnwwfHx8fDE3NzM0NzUwMDJ8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Water Lily",
+        "category": "meditation"
+      }
+    }
+  },
+  "libraries": {
+    "required": [
+      "nativewind",
+      "tailwindcss",
+      "expo-font",
+      "lucide-react-native",
+      "react-native-svg",
+      "react-native-reanimated",
+      "react-native-chart-kit"
+    ],
+    "charting_strategy": "Use 'react-native-chart-kit' for the Progress Module charts (LineChart, PieChart). It is lightweight and works well with Expo. For the Main Dashboard Calorie Ring, build a custom SVG component using 'react-native-svg' for a premium look."
+  },
+  "universal_guidelines": [
+    "Always use 'SafeAreaView' from 'react-native-safe-area-context' as the root of every screen.",
+    "Do NOT use standard 'View' for clickable areas; use 'Pressable' or 'TouchableOpacity'.",
+    "Ensure hit slop of at least 10px for small interactive elements.",
+    "Use 'ScrollView' with 'showsVerticalScrollIndicator={false}' for vertical pages.",
+    "All interactive elements MUST have a 'data-testid' prop for testing.",
+    "Do not use fixed pixel widths for containers; use percentage or flexbox for responsiveness.",
+    "Avoid gradients on text; it is hard to implement consistently in RN."
+  ],
+  "instructions_to_main_agent": "1. Setup NativeWind immediately. 2. Create a 'components' folder with 'Button.js', 'Card.js', 'Input.js' using the design tokens above. 3. Use the provided image URLs for the respective feature modules. 4. Implement the 'Auth Screen' with a clean, centered card layout. 5. For the 'Dashboard', use a 'Bento Grid' style layout for the stats."
+}

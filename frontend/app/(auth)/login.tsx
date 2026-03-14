@@ -5,6 +5,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
+import { router } from 'expo-router';
 import { useAuth } from '../../context/AuthContext';
 
 export default function LoginScreen() {
@@ -13,7 +14,7 @@ export default function LoginScreen() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login, register } = useAuth();
+  const { login, register, profileCompleted } = useAuth();
 
   const handleSubmit = async () => {
     if (!email || !password) { Alert.alert('Error', 'Please fill all fields'); return; }
@@ -23,8 +24,18 @@ export default function LoginScreen() {
     if (password.length < 6) { Alert.alert('Error', 'Password must be at least 6 characters'); return; }
     setLoading(true);
     try {
-      if (tab === 'login') await login(email.trim(), password);
-      else await register(email.trim(), password);
+      if (tab === 'login') {
+        const data = await login(email.trim(), password);
+        // Navigate based on profile completion status
+        if (data?.profile_completed) {
+          router.replace('/(tabs)');
+        } else {
+          router.replace('/profile-setup');
+        }
+      } else {
+        await register(email.trim(), password);
+        router.replace('/profile-setup');
+      }
     } catch (e: any) {
       Alert.alert('Error', e.message || 'Something went wrong');
     } finally {

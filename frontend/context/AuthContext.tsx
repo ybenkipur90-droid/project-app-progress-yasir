@@ -21,21 +21,36 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [profileCompleted, setProfileCompleted] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => { loadStoredAuth(); }, []);
+  useEffect(() => {
+    console.log('AuthProvider mounted, loading stored auth');
+    loadStoredAuth();
+  }, []);
 
   const loadStoredAuth = async () => {
+    console.log('loadStoredAuth: starting...');
     try {
-      const t = await AsyncStorage.getItem('auth_token');
-      const uid = await AsyncStorage.getItem('user_id');
-      const pc = await AsyncStorage.getItem('profile_completed');
-      if (t && uid) {
-        setToken(t);
-        setUserId(uid);
-        setProfileCompleted(pc === 'true');
-      }
+      // Use a timeout to prevent hanging if AsyncStorage is unavailable
+      const loadPromise = async () => {
+        const t = await AsyncStorage.getItem('auth_token');
+        console.log('loadStoredAuth: got token:', !!t);
+        const uid = await AsyncStorage.getItem('user_id');
+        const pc = await AsyncStorage.getItem('profile_completed');
+        if (t && uid) {
+          setToken(t);
+          setUserId(uid);
+          setProfileCompleted(pc === 'true');
+        }
+      };
+      
+      const timeoutPromise = new Promise<void>((_, reject) => 
+        setTimeout(() => reject(new Error('AsyncStorage timeout')), 2000)
+      );
+      
+      await Promise.race([loadPromise(), timeoutPromise]);
     } catch (e) {
       console.error('Error loading auth:', e);
     } finally {
+      console.log('loadStoredAuth: setting isLoading false');
       setIsLoading(false);
     }
   };
@@ -48,6 +63,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     setToken(data.token);
     setUserId(data.user_id);
     setProfileCompleted(data.profile_completed);
+    return data;
   };
 
   const register = async (email: string, password: string) => {

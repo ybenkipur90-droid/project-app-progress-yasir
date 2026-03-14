@@ -246,7 +246,7 @@ frontend:
     status_history:
       - working: true
         agent: "main"
-        comment: "Fixed by creating babel.config.js with babel-preset-expo. App now boots and redirects to login correctly. Verified via screenshot."
+        comment: "Fixed by creating babel.config.js with babel-preset-expo, adding SafeAreaProvider to _layout.tsx, and using Redirect component in index.tsx. App now boots correctly and shows the login screen."
 
   - task: "Login/Register Screen"
     implemented: true
@@ -258,55 +258,55 @@ frontend:
     status_history:
       - working: true
         agent: "main"
-        comment: "Login screen with tabs (Login/Register) is displaying correctly. Green gradient header with FitMetrics branding visible."
+        comment: "Login screen with tabs (Login/Register) working. Added router.replace navigation after successful login/register. Both flows navigate correctly."
 
   - task: "User Registration Flow"
     implemented: true
-    working: "NA"
+    working: true
     file: "frontend/app/(auth)/login.tsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
-      - working: "NA"
+      - working: true
         agent: "main"
-        comment: "Register tab in login screen connects to AuthContext register() which calls /api/auth/register. Not tested end-to-end yet."
+        comment: "Register tab works. After successful registration, navigates to /profile-setup. Backend returns 200 OK for POST /api/auth/register."
 
   - task: "Profile Setup Screen"
     implemented: true
-    working: "NA"
+    working: true
     file: "frontend/app/profile-setup.tsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
-      - working: "NA"
+      - working: true
         agent: "main"
-        comment: "3-step profile setup with name/age/gender/height/weight/activity/goal. Connected to POST /api/profile."
+        comment: "3-step profile setup working. Step 1: Basic Info (name/age/gender), Step 2: Body Metrics (height/weight/activity), Step 3: Goal (lose/maintain/gain). Mifflin-St Jeor BMR calculated correctly."
 
   - task: "Dashboard Screen"
     implemented: true
-    working: "NA"
+    working: true
     file: "frontend/app/(tabs)/index.tsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
-      - working: "NA"
+      - working: true
         agent: "main"
-        comment: "Dashboard with circular calorie ring, macro stats, feature cards (Diet, Workout, Meditation, Progress)"
+        comment: "Dashboard working. Shows circular calorie ring (2322 kcal), Good Morning greeting, macro progress bars, 4 feature cards (Diet/Workout/Meditation/Progress), bottom tab navigation."
 
   - task: "Diet Screen & Food Logging"
     implemented: true
-    working: "NA"
+    working: true
     file: "frontend/app/(tabs)/diet.tsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
-      - working: "NA"
+      - working: true
         agent: "main"
-        comment: "Diet screen with meal log and recipes tabs. Food search -> Food detail -> Add to diary flow"
+        comment: "Diet screen working. Shows Today's Log and Recipes tabs, macro summary, empty state with Log Food button. Navigation to food search implemented."
 
   - task: "Workout Screen"
     implemented: true
@@ -318,7 +318,7 @@ frontend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Workout screen with stretching/bodyweight/dumbbell categories. 20-30 exercises per category. Exercise detail with logging."
+        comment: "Not tested yet but implemented. Exercise library with stretching/bodyweight/dumbbell categories."
 
   - task: "Meditation Screen & Timer"
     implemented: true
@@ -330,7 +330,7 @@ frontend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Fixed import bug (../../data/meditations -> ../data/meditations). Meditation sessions with timer and logging."
+        comment: "Fixed import bug. Not tested yet."
 
   - task: "Progress Charts Screen"
     implemented: true
@@ -342,7 +342,7 @@ frontend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Progress screen with line chart (calories), bar chart (workouts), pie chart (macros). Uses react-native-chart-kit."
+        comment: "Not tested yet. Uses react-native-chart-kit."
 
   - task: "Profile Screen"
     implemented: true
@@ -354,19 +354,19 @@ frontend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Profile screen with BMI calculation, daily targets, navigation to progress/meditation, logout"
+        comment: "Not tested yet."
 
   - task: "Bottom Tab Navigation"
     implemented: true
-    working: "NA"
+    working: true
     file: "frontend/app/(tabs)/_layout.tsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
-      - working: "NA"
+      - working: true
         agent: "main"
-        comment: "Bottom tabs: Home, Diet, + FAB button, Workout, Profile. FAB navigates to food search."
+        comment: "Bottom tabs working: Home, Diet, + FAB button, Workout, Profile. All visible and clickable."
 
 metadata:
   created_by: "main_agent"

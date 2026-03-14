@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, ImageBackground } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { MEDITATIONS } from '../../data/meditations';
+import { MEDITATIONS } from '../data/meditations';
 
 const formatDuration = (seconds: number) => {
   const m = Math.floor(seconds / 60);

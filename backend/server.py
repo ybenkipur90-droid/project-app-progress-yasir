@@ -241,7 +241,7 @@ async def get_me(uid: str = Depends(current_user)):
 async def get_profile(uid: str = Depends(current_user)):
     profile = await db.profiles.find_one({"user_id": uid})
     if not profile: raise HTTPException(404, "Profile not found")
-    profile["id"] = profile.pop("_id")
+    profile["id"] = str(profile.pop("_id"))
     return profile
 
 @api_router.post("/profile")
@@ -255,7 +255,7 @@ async def save_profile(req: ProfileReq, uid: str = Depends(current_user)):
     await db.profiles.update_one({"user_id": uid}, {"$set": profile_data}, upsert=True)
     await db.users.update_one({"_id": uid}, {"$set": {"profile_completed": True}})
     existing = await db.profiles.find_one({"user_id": uid})
-    existing["id"] = existing.pop("_id", str(uuid.uuid4()))
+    existing["id"] = str(existing.pop("_id", str(uuid.uuid4())))
     return existing
 
 @api_router.get("/foods")

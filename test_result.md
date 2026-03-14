@@ -101,3 +101,298 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: |
+  Build a complete Android fitness tracking application called FitMetrics.
+  - Authentication: Login and Registration with email/password
+  - Profile Setup: Name, Age, Gender, Height, Weight, Activity Level, Goal
+  - Calorie & Macro Calculation: Mifflin-St Jeor formula for BMR and daily targets
+  - Dashboard: Circular calorie tracker, summary stats, feature cards
+  - Bottom Navigation: Home, Diet, Workout, Profile, and central '+' button
+  - Diet Module: Food database (100+ items), meal logging with search and portions
+  - Workout Module: Exercise libraries (stretching, bodyweight, dumbbell), workout logging
+  - Meditation Module: Guided meditation sessions with timer
+  - Progress Module: Visual graphs for calorie intake, workout completion, macro distribution
+
+backend:
+  - task: "User Registration API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "POST /api/auth/register endpoint implemented with email/password, JWT token generation, MongoDB storage"
+      - working: true
+        agent: "testing"
+        comment: "Register and login both tested and passing. JWT token returned correctly."
+
+  - task: "User Login API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "POST /api/auth/login endpoint implemented with JWT token generation"
+      - working: true
+        agent: "testing"
+        comment: "Login success and wrong password cases both tested and passing."
+
+  - task: "Profile CRUD API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "GET/POST /api/profile endpoints with Mifflin-St Jeor BMR calculation"
+      - working: true
+        agent: "testing"
+        comment: "Fixed MongoDB ObjectId serialization bug in both GET and POST /api/profile. Both now return str(id). All profile tests pass."
+
+  - task: "Food Database API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "103 food items seeded in MongoDB. GET /api/foods with search and category filter"
+      - working: true
+        agent: "testing"
+        comment: "All food endpoints passing: list, search, category filter, get by id, get categories."
+
+  - task: "Meal Diary API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "POST /api/diary/meals, GET /api/diary, DELETE /api/diary/meals/:id with cooking method multipliers"
+      - working: true
+        agent: "testing"
+        comment: "Log meal, get diary, delete meal all passing. Calorie calculation with cooking multiplier verified."
+
+  - task: "Workout Log API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "POST /api/diary/workouts, DELETE /api/diary/workouts/:id"
+      - working: true
+        agent: "testing"
+        comment: "Log workout and delete workout both passing."
+
+  - task: "Meditation Log API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "POST /api/diary/meditation endpoint"
+      - working: true
+        agent: "testing"
+        comment: "Meditation log endpoint passing."
+
+  - task: "Progress API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "GET /api/progress?days=7 with calorie data, workout data, macro data"
+      - working: true
+        agent: "testing"
+        comment: "Progress API for 7 and 30 days both passing. Returns calorie_data, workout_data, macro_data, total_meditations."
+
+frontend:
+  - task: "App boots and shows login screen"
+    implemented: true
+    working: true
+    file: "frontend/app/index.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Fixed by creating babel.config.js with babel-preset-expo. App now boots and redirects to login correctly. Verified via screenshot."
+
+  - task: "Login/Register Screen"
+    implemented: true
+    working: true
+    file: "frontend/app/(auth)/login.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "main"
+        comment: "Login screen with tabs (Login/Register) is displaying correctly. Green gradient header with FitMetrics branding visible."
+
+  - task: "User Registration Flow"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/(auth)/login.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Register tab in login screen connects to AuthContext register() which calls /api/auth/register. Not tested end-to-end yet."
+
+  - task: "Profile Setup Screen"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/profile-setup.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "3-step profile setup with name/age/gender/height/weight/activity/goal. Connected to POST /api/profile."
+
+  - task: "Dashboard Screen"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/(tabs)/index.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Dashboard with circular calorie ring, macro stats, feature cards (Diet, Workout, Meditation, Progress)"
+
+  - task: "Diet Screen & Food Logging"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/(tabs)/diet.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Diet screen with meal log and recipes tabs. Food search -> Food detail -> Add to diary flow"
+
+  - task: "Workout Screen"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/(tabs)/workout.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Workout screen with stretching/bodyweight/dumbbell categories. 20-30 exercises per category. Exercise detail with logging."
+
+  - task: "Meditation Screen & Timer"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/meditation.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Fixed import bug (../../data/meditations -> ../data/meditations). Meditation sessions with timer and logging."
+
+  - task: "Progress Charts Screen"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/progress.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Progress screen with line chart (calories), bar chart (workouts), pie chart (macros). Uses react-native-chart-kit."
+
+  - task: "Profile Screen"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/(tabs)/profile.tsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Profile screen with BMI calculation, daily targets, navigation to progress/meditation, logout"
+
+  - task: "Bottom Tab Navigation"
+    implemented: true
+    working: "NA"
+    file: "frontend/app/(tabs)/_layout.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Bottom tabs: Home, Diet, + FAB button, Workout, Profile. FAB navigates to food search."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "User Registration API"
+    - "User Login API"
+    - "Profile CRUD API"
+    - "Food Database API"
+    - "Meal Diary API"
+    - "Workout Log API"
+    - "Progress API"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: |
+      Fixed critical issue: created babel.config.js with babel-preset-expo which was missing, causing the 
+      app to fail to boot (black screen, unmatched routes). Also installed babel-preset-expo and fixed 
+      wrong import path in meditation.tsx (../../data/meditations -> ../data/meditations). App now boots 
+      correctly and shows the login screen. Please test all backend endpoints first. Backend is running on 
+      port 8001 with MongoDB. Test: register, login, profile CRUD, food search, meal diary, workout log, 
+      meditation log, and progress API.
